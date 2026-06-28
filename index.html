@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MongolCasting — Уран бүтээлчдийн нэгдсэн платформ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E0B1A;
+  --bg2:#15102A;
+  --card:#1C1635;
+  --card2:#241B45;
+  --magenta:#FF2E93;
+  --cyan:#00E0FF;
+  --gold:#FFD23F;
+  --white:#FFFFFF;
+  --grey:#9A95B0;
+  --line:rgba(255,255,255,0.08);
+  --display:'Space Grotesk',sans-serif;
+  --body:'Inter',sans-serif;
+  --mono:'Space Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--magenta);color:#fff}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(14px);background:rgba(14,11,26,0.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1240px;margin:0 auto;padding:0 24px}
+.logo{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-0.5px;display:flex;align-items:center;gap:9px}
+.logo .dot{width:11px;height:11px;border-radius:50%;background:var(--magenta);box-shadow:0 0 14px var(--magenta);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.25)}}
+.logo span{color:var(--magenta)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:14.5px;color:var(--grey);font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-family:var(--mono);font-size:12px}
+.lang button{background:none;border:none;color:var(--grey);padding:6px 11px;cursor:pointer;font-family:var(--mono);transition:all .2s}
+.lang button.on{background:var(--magenta);color:#fff}
+.btn{font-family:var(--display);font-weight:600;font-size:14.5px;padding:10px 20px;border-radius:10px;cursor:pointer;border:none;transition:transform .15s, box-shadow .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--magenta);color:#fff;box-shadow:0 4px 20px rgba(255,46,147,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,46,147,.5)}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--magenta);color:var(--magenta)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.burger span{width:24px;height:2px;background:var(--white);border-radius:2px}
+
+/* ===== HERO ===== */
+.hero{position:relative;padding:140px 0 70px;overflow:hidden}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(120px);opacity:.4;z-index:0}
+.glow1{background:var(--magenta);top:-200px;right:-100px}
+.glow2{background:var(--cyan);bottom:-260px;left:-160px;opacity:.25}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--cyan);letter-spacing:1px;text-transform:uppercase;margin-bottom:22px;display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--cyan)}
+h1{font-family:var(--display);font-size:clamp(38px,5.4vw,66px);line-height:1.02;font-weight:700;letter-spacing:-2px;margin-bottom:24px}
+h1 .hl{background:linear-gradient(120deg,var(--magenta),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:var(--grey);max-width:480px;margin-bottom:34px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.hero-stats{display:flex;gap:36px}
+.stat .n{font-family:var(--display);font-size:30px;font-weight:700;color:var(--white)}
+.stat .n span{color:var(--magenta)}
+.stat .l{font-size:13px;color:var(--grey)}
+
+/* ===== SPOTLIGHT GRID (signature) ===== */
+.board{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;perspective:1000px}
+.card-p{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:transform .3s, box-shadow .3s}
+.card-p .ph{position:absolute;inset:0;display:flex;align-items:flex-end;background-size:cover;background-position:center top}
+.card-p .grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,11,26,.92) 8%,transparent 55%)}
+.card-p .meta{position:relative;z-index:2;padding:12px 13px;width:100%}
+.card-p .meta .nm{font-family:var(--display);font-weight:600;font-size:14.5px}
+.card-p .meta .tg{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+.card-p::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,46,147,.28),transparent 60%);opacity:0;transition:opacity .3s}
+.card-p:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.card-p:hover::after{opacity:1}
+.board .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:5;background:var(--gold);color:#000;font-family:var(--mono);font-weight:700;font-size:11px;padding:6px 14px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 18px rgba(255,210,63,.4)}
+
+/* ===== SECTION SHELL ===== */
+section{position:relative}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 54px}
+.sec-tag{font-family:var(--mono);font-size:12px;color:var(--magenta);letter-spacing:1.5px;text-transform:uppercase}
+.sec-head h2{font-family:var(--display);font-size:clamp(28px,3.6vw,42px);font-weight:700;letter-spacing:-1px;margin:14px 0 14px;line-height:1.1}
+.sec-head p{color:var(--grey);font-size:16.5px}
+.pad{padding:90px 0}
+.divider{height:1px;background:var(--line);max-width:1240px;margin:0 auto}
+
+/* ===== HOW / ROLES ===== */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 28px;transition:transform .25s,border-color .25s;position:relative;overflow:hidden}
+.role:hover{transform:translateY(-5px);border-color:var(--magenta)}
+.role .ic{width:54px;height:54px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px}
+.role:nth-child(1) .ic{background:rgba(255,46,147,.14)}
+.role:nth-child(2) .ic{background:rgba(0,224,255,.14)}
+.role:nth-child(3) .ic{background:rgba(255,210,63,.14)}
+.role h3{font-family:var(--display);font-size:20px;font-weight:600;margin-bottom:10px}
+.role p{color:var(--grey);font-size:14.5px}
+.role .num{position:absolute;top:18px;right:22px;font-family:var(--mono);font-size:13px;color:var(--line);font-weight:700}
+.role:hover .num{color:var(--magenta)}
+
+/* ===== CASTING SEARCH ===== */
+.cast-wrap{background:var(--bg2);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.cast-top{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.search-box{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 15px}
+.search-box input{flex:1;background:none;border:none;color:var(--white);font-family:var(--body);font-size:15px;outline:none}
+.search-box input::placeholder{color:var(--grey)}
+.search-box .mag{color:var(--grey)}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.chip{font-family:var(--body);font-size:13px;padding:8px 15px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--grey);cursor:pointer;transition:all .18s;white-space:nowrap}
+.chip:hover{color:var(--white)}
+.chip.on{background:var(--magenta);border-color:var(--magenta);color:#fff}
+.cast-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:24px}
+.result{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;cursor:pointer;transition:transform .22s,box-shadow .22s;animation:fade .4s both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.result:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.result .img{aspect-ratio:1/1.18;background-size:cover;background-position:center top;position:relative}
+.result .av{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:10px;padding:4px 9px;border-radius:20px;background:rgba(14,11,26,.8);backdrop-filter:blur(4px)}
+.result .av.free{color:#5BE49B;border:1px solid rgba(91,228,155,.4)}
+.result .av.busy{color:var(--gold);border:1px solid rgba(255,210,63,.4)}
+.result .body{padding:13px 14px}
+.result .body h4{font-family:var(--display);font-size:15.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.result .body .sub{font-size:12.5px;color:var(--grey);margin-top:2px}
+.result .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.result .tags span{font-family:var(--mono);font-size:10px;padding:3px 7px;border-radius:6px;background:var(--card2);color:var(--cyan)}
+.no-res{grid-column:1/-1;text-align:center;padding:50px;color:var(--grey)}
+
+/* ===== MODAL (profile) ===== */
+.modal-bg{position:fixed;inset:0;background:rgba(8,6,16,.82);backdrop-filter:blur(8px);z-index:300;display:none;align-items:center;justify-content:center;padding:24px}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--line);border-radius:24px;max-width:760px;width:100%;max-height:88vh;overflow:auto;animation:pop .3s both}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.modal-hero{position:relative;height:200px;background-size:cover;background-position:center 25%}
+.modal-hero .grad{position:absolute;inset:0;background:linear-gradient(to top,var(--bg2),transparent 70%)}
+.modal-close{position:absolute;top:16px;right:16px;z-index:5;width:38px;height:38px;border-radius:50%;background:rgba(14,11,26,.7);border:1px solid var(--line);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-body{padding:0 32px 32px;margin-top:-50px;position:relative;z-index:2}
+.modal-body .top{display:flex;align-items:flex-end;gap:18px;margin-bottom:24px}
+.modal-av{width:96px;height:96px;border-radius:18px;background-size:cover;background-position:center top;border:3px solid var(--bg2);flex-shrink:0}
+.modal-body h3{font-family:var(--display);font-size:26px;font-weight:700}
+.modal-body .id{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+.modal-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.ms{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.ms .v{font-family:var(--display);font-size:19px;font-weight:600}
+.ms .k{font-size:11.5px;color:var(--grey);margin-top:2px}
+.modal-sec{margin-bottom:22px}
+.modal-sec h5{font-family:var(--mono);font-size:11px;color:var(--magenta);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.skill-tags{display:flex;gap:8px;flex-wrap:wrap}
+.skill-tags span{font-size:13px;padding:7px 13px;border-radius:9px;background:var(--card);border:1px solid var(--line)}
+.modal-actions{display:flex;gap:12px;margin-top:8px}
+
+/* ===== AUTH ===== */
+.auth-bg{position:fixed;inset:0;background:rgba(8,6,16,.82);backdrop-filter:blur(8px);z-index:300;display:none;align-items:center;justify-content:center;padding:24px}
+.auth-bg.show{display:flex}
+.auth{background:var(--bg2);border:1px solid var(--line);border-radius:22px;max-width:430px;width:100%;padding:38px 34px;animation:pop .3s both;position:relative}
+.auth h3{font-family:var(--display);font-size:26px;font-weight:700;margin-bottom:6px}
+.auth .sub{color:var(--grey);font-size:14.5px;margin-bottom:26px}
+.auth-tabs{display:flex;gap:6px;background:var(--card);border-radius:12px;padding:5px;margin-bottom:24px}
+.auth-tabs button{flex:1;background:none;border:none;color:var(--grey);font-family:var(--display);font-weight:600;font-size:14px;padding:10px;border-radius:9px;cursor:pointer;transition:all .2s}
+.auth-tabs button.on{background:var(--magenta);color:#fff}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;color:var(--grey);margin-bottom:7px;font-weight:500}
+.field input,.field select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:var(--white);font-family:var(--body);font-size:14.5px;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus{border-color:var(--magenta)}
+.consent{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:20px}
+.consent input{margin-top:3px;accent-color:var(--magenta)}
+.consent label{font-size:12.5px;color:var(--grey);line-height:1.5}
+.consent a{color:var(--cyan)}
+.auth .btn-primary{width:100%;justify-content:center;padding:13px}
+.auth-foot{text-align:center;font-size:13px;color:var(--grey);margin-top:18px}
+.auth-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:#fff;cursor:pointer}
+
+/* ===== CTA BAND ===== */
+.cta-band{position:relative;border-radius:28px;overflow:hidden;padding:64px 40px;text-align:center;background:linear-gradient(120deg,#2A1240,#1A0E33)}
+.cta-band .g{position:absolute;width:400px;height:400px;border-radius:50%;filter:blur(110px);opacity:.5}
+.cta-band .g1{background:var(--magenta);top:-180px;left:10%}
+.cta-band .g2{background:var(--cyan);bottom:-220px;right:8%;opacity:.3}
+.cta-band h2{position:relative;font-family:var(--display);font-size:clamp(26px,3.4vw,40px);font-weight:700;letter-spacing:-1px;margin-bottom:16px}
+.cta-band p{position:relative;color:var(--grey);max-width:480px;margin:0 auto 30px;font-size:16px}
+.cta-band .btn{position:relative}
+
+/* ===== FOOTER ===== */
+footer{border-top:1px solid var(--line);padding:54px 0 34px;margin-top:30px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px;margin-bottom:40px}
+.foot-grid .about{max-width:280px}
+.foot-grid .about p{color:var(--grey);font-size:14px;margin-top:14px}
+.foot-col h6{font-family:var(--display);font-size:14px;margin-bottom:14px}
+.foot-col a{display:block;color:var(--grey);font-size:13.5px;margin-bottom:9px;transition:color .2s}
+.foot-col a:hover{color:var(--magenta)}
+.foot-bot{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--grey);font-size:13px}
+.foot-bot .mono{font-family:var(--mono)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr;gap:40px}
+  .board{max-width:420px;margin:0 auto}
+  .roles{grid-template-columns:1fr}
+  .cast-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .burger{display:flex}
+  .modal-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+  .cast-grid{grid-template-columns:1fr}
+  .hero-stats{gap:22px}
+  .foot-grid{grid-template-columns:1fr}
+  .nav-right .btn-ghost{display:none}
+}
+[data-en]{display:none}
+body.en [data-mn]{display:none}
+body.en [data-en]{display:inline}
+body.en [data-en].block{display:block}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a href="#" class="logo"><span class="dot"></span>Mongol<span>Casting</span></a>
+    <div class="nav-links">
+      <a href="#how" data-mn>Яаж ажилладаг</a><a href="#how" data-en>How it works</a>
+      <a href="#cast" data-mn>Кастинг</a><a href="#cast" data-en>Casting</a>
+      <a href="#join" data-mn>Нэгдэх</a><a href="#join" data-en>Join</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang">
+        <button class="on" onclick="setLang('mn',this)">MN</button>
+        <button onclick="setLang('en',this)">EN</button>
+      </div>
+      <button class="btn btn-ghost" onclick="openAuth('login')" data-mn>Нэвтрэх</button>
+      <button class="btn btn-ghost" onclick="openAuth('login')" data-en>Log in</button>
+      <button class="btn btn-primary" onclick="openAuth('register')"><span data-mn>Бүртгүүлэх</span><span data-en>Sign up</span></button>
+      <button class="burger" onclick="document.querySelector('.nav-links').style.display='flex'"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-glow glow1"></div>
+  <div class="hero-glow glow2"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow"><span data-mn>Монголын анхны нэгдсэн платформ</span><span data-en>Mongolia's first unified platform</span></span>
+      <h1>
+        <span data-mn>Дэлгэцийн ард <span class="hl">бүх царай</span> нэг дор</span>
+        <span data-en><span class="hl">Every face</span> behind the screen, in one place</span>
+      </h1>
+      <p class="lead">
+        <span data-mn>Туслах жүжигчид болон кастинг хийгчдийг холбосон нэгдсэн сан. Профайлаа үүсгэ, продакшнд нээлттэй бол, дараагийн дүрдээ тоглоорой.</span>
+        <span data-en class="block">The unified database connecting background performers with casting teams. Build your profile, stay discoverable, land your next role.</span>
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="openAuth('register')"><span data-mn>Уран бүтээлчээр бүртгүүлэх</span><span data-en>Join as performer</span> →</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('cast').scrollIntoView()"><span data-mn>Кастинг үзэх</span><span data-en>Browse casting</span></button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="n">2,400<span>+</span></div><div class="l" data-mn>Уран бүтээлч</div><div class="l" data-en>Performers</div></div>
+        <div class="stat"><div class="n">120<span>+</span></div><div class="l" data-mn>Продакшн</div><div class="l" data-en>Productions</div></div>
+        <div class="stat"><div class="n">98<span>%</span></div><div class="l" data-mn>Хурдан холболт</div><div class="l" data-en>Match rate</div></div>
+      </div>
+    </div>
+    <!-- SIGNATURE: spotlight board -->
+    <div class="board" id="board">
+      <div class="badge" data-mn>● ШУУД КАСТИНГ ХИЙГДЭЖ БАЙНА</div>
+      <div class="badge" data-en>● CASTING LIVE NOW</div>
+    </div>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- HOW -->
+<section class="pad" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag" data-mn>Яаж ажилладаг вэ</span><span class="sec-tag" data-en>How it works</span>
+      <h2><span data-mn>Гурван талыг нэг урсгалд</span><span data-en>Three sides, one flow</span></h2>
+      <p><span data-mn>Уран бүтээлч, кастинг хийгч, продакшн — бүгд нэг платформ дээр, цаасгүй, хурдан.</span><span data-en class="block">Performers, casting teams, productions — all on one platform, paperless, fast.</span></p>
+    </div>
+    <div class="roles">
+      <div class="role">
+        <span class="num">01</span>
+        <div class="ic">🎭</div>
+        <h3><span data-mn>Уран бүтээлч</span><span data-en>Performer</span></h3>
+        <p><span data-mn>Профайлаа үүсгэ, зураг, ур чадвар, чөлөөт цагаа оруул. Нэг профайл — бүх агентад нээлттэй.</span><span data-en class="block">Build your profile with photos, skills and availability. One profile, visible to every agent.</span></p>
+      </div>
+      <div class="role">
+        <span class="num">02</span>
+        <div class="ic">🔍</div>
+        <h3><span data-mn>Кастинг хийгч</span><span data-en>Casting team</span></h3>
+        <p><span data-mn>Гадаад төрх, байршил, ур чадвар, чөлөөт цагаар нь шүүж, хэрэгтэй царайгаа секундын дотор ол.</span><span data-en class="block">Filter by look, location, skill and availability. Find the right face in seconds.</span></p>
+      </div>
+      <div class="role">
+        <span class="num">03</span>
+        <div class="ic">🎬</div>
+        <h3><span data-mn>Продакшн</span><span data-en>Production</span></h3>
+        <p><span data-mn>Гэрээ, зөвшөөрлийн маягтыг платформоор илгээж, гарын үсэг зуруулж, бүх процессоо нэг дороос хянана.</span><span data-en class="block">Send contracts and consent forms, collect signatures, track the whole process in one place.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CASTING SEARCH -->
+<section class="pad" id="cast">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag" data-mn>Кастинг сан</span><span class="sec-tag" data-en>Casting database</span>
+      <h2><span data-mn>Дараагийн царайгаа ол</span><span data-en>Find your next face</span></h2>
+      <p><span data-mn>Шүүлтүүр ашиглан туршаад үзээрэй. Доорх профайлуудыг дарж дэлгэрэнгүйг харна.</span><span data-en class="block">Try the filters below. Click any profile to see the full card.</span></p>
+    </div>
+    <div class="cast-wrap">
+      <div class="cast-top">
+        <div class="search-box">
+          <span class="mag">🔍</span>
+          <input id="search" placeholder="Нэр, ур чадвараар хайх…" oninput="render()">
+        </div>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="cast-grid" id="grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="pad" id="join">
+  <div class="wrap">
+    <div class="cta-band">
+      <div class="g g1"></div><div class="g g2"></div>
+      <h2><span data-mn>Дэлгэцэн дээр гарах цаг боллоо</span><span data-en>Time to get on screen</span></h2>
+      <p><span data-mn>Профайлаа 5 минутад үүсгээд, Монголын хамгийн том кастинг сүлжээнд нэгдээрэй.</span><span data-en class="block">Build your profile in 5 minutes and join Mongolia's largest casting network.</span></p>
+      <button class="btn btn-primary" onclick="openAuth('register')"><span data-mn>Үнэгүй бүртгүүлэх</span><span data-en>Sign up free</span> →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="about">
+        <a href="#" class="logo"><span class="dot"></span>Mongol<span>Casting</span></a>
+        <p><span data-mn>Монголын уран бүтээлчдийг нэгтгэсэн анхны нэгдсэн кастинг платформ. Цаасгүй, хурдан, найдвартай.</span><span data-en class="block">Mongolia's first unified casting platform for performers. Paperless, fast, secure.</span></p>
+      </div>
+      <div class="foot-col">
+        <h6 data-mn>Платформ</h6><h6 data-en>Platform</h6>
+        <a href="#how" data-mn>Яаж ажилладаг</a><a href="#how" data-en>How it works</a>
+        <a href="#cast" data-mn>Кастинг сан</a><a href="#cast" data-en>Casting database</a>
+        <a href="#" data-mn>Үнэ</a><a href="#" data-en>Pricing</a>
+      </div>
+      <div class="foot-col">
+        <h6 data-mn>Хууль</h6><h6 data-en>Legal</h6>
+        <a href="#" data-mn>Нууцлалын бодлого</a><a href="#" data-en>Privacy policy</a>
+        <a href="#" data-mn>Үйлчилгээний нөхцөл</a><a href="#" data-en>Terms of service</a>
+        <a href="#" data-mn>Зөвшөөрөл</a><a href="#" data-en>Consent</a>
+      </div>
+      <div class="foot-col">
+        <h6 data-mn>Холбоо барих</h6><h6 data-en>Contact</h6>
+        <a href="#">hello@mongolcasting.com</a>
+        <a href="#" data-mn>Улаанбаатар, Монгол</a><a href="#" data-en>Ulaanbaatar, Mongolia</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 MongolCasting</span>
+      <span class="mono">www.mongolcasting.com</span>
+    </div>
+  </div>
+</footer>
+
+<!-- PROFILE MODAL -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="auth-bg" id="authBg" onclick="if(event.target===this)closeAuth()">
+  <div class="auth">
+    <button class="auth-close" onclick="closeAuth()">✕</button>
+    <div class="auth-tabs">
+      <button id="tabLogin" class="on" onclick="switchAuth('login')"><span data-mn>Нэвтрэх</span><span data-en>Log in</span></button>
+      <button id="tabReg" onclick="switchAuth('register')"><span data-mn>Бүртгүүлэх</span><span data-en>Sign up</span></button>
+    </div>
+    <div id="authBody"></div>
+  </div>
+</div>
+
+<script>
+/* ===== LANG ===== */
+function setLang(l,btn){
+  document.body.classList.toggle('en',l==='en');
+  document.documentElement.lang=l;
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  render(); renderAuth();
+}
+const T=()=>document.body.classList.contains('en')?'en':'mn';
+
+/* ===== DATA ===== */
+const tx={
+  free:{mn:'Чөлөөтэй',en:'Available'},
+  busy:{mn:'Завгүй',en:'Booked'},
+  yr:{mn:'нас',en:'yrs'},
+  shoots:{mn:'төсөл',en:'projects'},
+  loc:{mn:'Байршил',en:'Location'},
+  exp:{mn:'Туршлага',en:'Experience'},
+  skills:{mn:'Ур чадвар',en:'Skills'},
+  height:{mn:'Өндөр',en:'Height'},
+  msg:{mn:'Санал тавих',en:'Send offer'},
+  book:{mn:'Захиалах',en:'Book now'},
+  none:{mn:'Илэрц олдсонгүй. Шүүлтүүрээ өөрчилнө үү.',en:'No results. Try changing the filters.'}
+};
+const cats={
+  all:{mn:'Бүгд',en:'All'},
+  drama:{mn:'Драм',en:'Drama'},
+  action:{mn:'Тулаан',en:'Action'},
+  period:{mn:'Түүхэн',en:'Period'},
+  dance:{mn:'Бүжиг',en:'Dance'},
+  child:{mn:'Хүүхэд',en:'Child'}
+};
+// Unsplash portrait photos (royalty-free)
+const U='https://images.unsplash.com/';
+const people=[
+  {id:'MC-1042',nm:{mn:'Б. Анударь',en:'B. Anudari'},age:24,h:172,loc:{mn:'Улаанбаатар',en:'Ulaanbaatar'},exp:3,free:true,cat:['drama','dance'],sk:{mn:['Драм','Орчин үеийн бүжиг','Морь унах'],en:['Drama','Modern dance','Horse riding']},img:'photo-1539571696357-5a69c17a67c6?w=600&q=80'},
+  {id:'MC-2087',nm:{mn:'Г. Тэмүүлэн',en:'G. Temuulen'},age:31,h:184,loc:{mn:'Улаанбаатар',en:'Ulaanbaatar'},exp:7,free:false,cat:['action','period'],sk:{mn:['Тулаан','Сэлэм','Морь'],en:['Stunts','Sword','Horse']},img:'photo-1492562080023-ab3db95bfbce?w=600&q=80'},
+  {id:'MC-3310',nm:{mn:'Д. Сарнай',en:'D. Sarnai'},age:27,h:165,loc:{mn:'Дархан',en:'Darkhan'},exp:5,free:true,cat:['drama','period'],sk:{mn:['Драм','Дуу','Уламжлалт хувцас'],en:['Drama','Singing','Traditional']},img:'photo-1534528741775-53994a69daeb?w=600&q=80'},
+  {id:'MC-4521',nm:{mn:'Э. Батбаяр',en:'E. Batbayar'},age:45,h:178,loc:{mn:'Улаанбаатар',en:'Ulaanbaatar'},exp:12,free:true,cat:['drama','period'],sk:{mn:['Драм','Хөгшин дүр','Морь'],en:['Drama','Elder roles','Horse']},img:'photo-1500648767791-00dcc994a43e?w=600&q=80'},
+  {id:'MC-5093',nm:{mn:'Н. Оюунаа',en:'N. Oyunaa'},age:22,h:168,loc:{mn:'Эрдэнэт',en:'Erdenet'},exp:2,free:true,cat:['dance','child'],sk:{mn:['Бүжиг','Гимнастик'],en:['Dance','Gymnastics']},img:'photo-1531123897727-8f129e1688ce?w=600&q=80'},
+  {id:'MC-6178',nm:{mn:'Т. Ганзориг',en:'T. Ganzorig'},age:38,h:181,loc:{mn:'Улаанбаатар',en:'Ulaanbaatar'},exp:9,free:false,cat:['action','drama'],sk:{mn:['Тулаан','Жолоо','Драм'],en:['Stunts','Driving','Drama']},img:'photo-1506794778202-cad84cf45f1d?w=600&q=80'},
+  {id:'MC-7240',nm:{mn:'С. Мишээл',en:'S. Misheel'},age:19,h:170,loc:{mn:'Улаанбаатар',en:'Ulaanbaatar'},exp:1,free:true,cat:['dance','drama'],sk:{mn:['Орчин үеийн бүжиг','Драм'],en:['Modern dance','Drama']},img:'photo-1524504388940-b1c1722653e1?w=600&q=80'},
+  {id:'MC-8355',nm:{mn:'Ж. Болд',en:'J. Bold'},age:52,h:175,loc:{mn:'Ховд',en:'Khovd'},exp:15,free:true,cat:['period','drama'],sk:{mn:['Түүхэн дүр','Морь','Уламжлалт'],en:['Period','Horse','Traditional']},img:'photo-1463453091185-61582044d556?w=600&q=80'}
+];
+
+/* ===== STATE ===== */
+let activeCat='all';
+
+/* build spotlight board */
+function buildBoard(){
+  const b=document.getElementById('board');
+  const badges=b.querySelectorAll('.badge');
+  b.innerHTML='';b.append(...badges);
+  people.slice(0,6).forEach(p=>{
+    const d=document.createElement('div');
+    d.className='card-p';
+    d.onclick=()=>openModal(p.id);
+    d.innerHTML=`<div class="ph" style="background-image:url('${U}${p.img}')"></div>
+      <div class="grad"></div>
+      <div class="meta"><div class="nm">${p.nm[T()]}</div><div class="tg">${p.id}</div></div>`;
+    b.appendChild(d);
+  });
+}
+
+/* filters */
+function buildFilters(){
+  const f=document.getElementById('filters');f.innerHTML='';
+  Object.keys(cats).forEach(k=>{
+    const c=document.createElement('button');
+    c.className='chip'+(k===activeCat?' on':'');
+    c.textContent=cats[k][T()];
+    c.onclick=()=>{activeCat=k;buildFilters();render();};
+    f.appendChild(c);
+  });
+}
+
+/* render results */
+function render(){
+  const q=(document.getElementById('search').value||'').toLowerCase();
+  const g=document.getElementById('grid');g.innerHTML='';
+  const list=people.filter(p=>{
+    const catOk=activeCat==='all'||p.cat.includes(activeCat);
+    const txt=(p.nm.mn+p.nm.en+p.sk.mn.join()+p.sk.en.join()+p.loc.mn+p.loc.en).toLowerCase();
+    return catOk && txt.includes(q);
+  });
+  if(!list.length){g.innerHTML=`<div class="no-res">${tx.none[T()]}</div>`;return;}
+  list.forEach((p,i)=>{
+    const d=document.createElement('div');
+    d.className='result';d.style.animationDelay=(i*0.04)+'s';
+    d.onclick=()=>openModal(p.id);
+    const av=p.free?`<span class="av free">● ${tx.free[T()]}</span>`:`<span class="av busy">● ${tx.busy[T()]}</span>`;
+    d.innerHTML=`<div class="img" style="background-image:url('${U}${p.img}')">${av}</div>
+      <div class="body">
+        <h4>${p.nm[T()]}</h4>
+        <div class="sub">${p.age} ${tx.yr[T()]} · ${p.loc[T()]} · ${p.h}cm</div>
+        <div class="tags">${p.sk[T()].slice(0,2).map(s=>`<span>${s}</span>`).join('')}</div>
+      </div>`;
+    g.appendChild(d);
+  });
+}
+
+/* profile modal */
+function openModal(id){
+  const p=people.find(x=>x.id===id);if(!p)return;
+  const m=document.getElementById('modal');
+  m.innerHTML=`
+    <div class="modal-hero" style="background-image:url('${U}${p.img}')">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="grad"></div>
+    </div>
+    <div class="modal-body">
+      <div class="top">
+        <div class="modal-av" style="background-image:url('${U}${p.img}')"></div>
+        <div>
+          <div class="id">${p.id}</div>
+          <h3>${p.nm[T()]}</h3>
+        </div>
+      </div>
+      <div class="modal-stats">
+        <div class="ms"><div class="v">${p.age}</div><div class="k">${tx.yr[T()]}</div></div>
+        <div class="ms"><div class="v">${p.h}cm</div><div class="k">${tx.height[T()]}</div></div>
+        <div class="ms"><div class="v">${p.exp}</div><div class="k">${tx.shoots[T()]}</div></div>
+        <div class="ms"><div class="v" style="color:${p.free?'#5BE49B':'var(--gold)'}">${p.free?tx.free[T()]:tx.busy[T()]}</div><div class="k">${T()==='en'?'Status':'Төлөв'}</div></div>
+      </div>
+      <div class="modal-sec">
+        <h5>${tx.loc[T()]}</h5>
+        <div style="font-size:15px">${p.loc[T()]}, ${T()==='en'?'Mongolia':'Монгол'}</div>
+      </div>
+      <div class="modal-sec">
+        <h5>${tx.skills[T()]}</h5>
+        <div class="skill-tags">${p.sk[T()].map(s=>`<span>${s}</span>`).join('')}</div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="alert('${T()==='en'?'Demo: an offer would be sent here.':'Demo: энд санал илгээгдэнэ.'}')">${tx.msg[T()]} →</button>
+        <button class="btn btn-ghost" onclick="alert('${T()==='en'?'Demo: booking flow opens here.':'Demo: захиалгын урсгал нээгдэнэ.'}')">${tx.book[T()]}</button>
+      </div>
+    </div>`;
+  document.getElementById('modalBg').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modalBg').classList.remove('show');document.body.style.overflow='';}
+
+/* auth */
+let authMode='login';
+function openAuth(mode){authMode=mode;document.getElementById('authBg').classList.add('show');document.body.style.overflow='hidden';switchAuth(mode);}
+function closeAuth(){document.getElementById('authBg').classList.remove('show');document.body.style.overflow='';}
+function switchAuth(mode){
+  authMode=mode;
+  document.getElementById('tabLogin').classList.toggle('on',mode==='login');
+  document.getElementById('tabReg').classList.toggle('on',mode==='register');
+  renderAuth();
+}
+function renderAuth(){
+  const en=T()==='en';const b=document.getElementById('authBody');
+  if(authMode==='login'){
+    b.innerHTML=`
+      <h3>${en?'Welcome back':'Тавтай морил'}</h3>
+      <p class="sub">${en?'Log in to your performer profile.':'Профайлдаа нэвтэрнэ үү.'}</p>
+      <div class="field"><label>${en?'Email':'Имэйл'}</label><input type="email" placeholder="${en?'you@email.com':'таны@имэйл.com'}"></div>
+      <div class="field"><label>${en?'Password':'Нууц үг'}</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn btn-primary" onclick="demoAuth()">${en?'Log in':'Нэвтрэх'} →</button>
+      <div class="auth-foot">${en?"No account?":'Бүртгэлгүй юу?'} <a href="#" style="color:var(--cyan)" onclick="switchAuth('register');return false">${en?'Sign up':'Бүртгүүлэх'}</a></div>`;
+  }else{
+    b.innerHTML=`
+      <h3>${en?'Create profile':'Профайл үүсгэх'}</h3>
+      <p class="sub">${en?'Join as a background performer.':'Туслах жүжигчээр нэгдээрэй.'}</p>
+      <div class="field"><label>${en?'Full name':'Бүтэн нэр'}</label><input placeholder="${en?'Your name':'Таны нэр'}"></div>
+      <div class="field"><label>${en?'Email':'Имэйл'}</label><input type="email" placeholder="${en?'you@email.com':'таны@имэйл.com'}"></div>
+      <div class="field"><label>${en?'City':'Хот'}</label>
+        <select><option>${en?'Ulaanbaatar':'Улаанбаатар'}</option><option>${en?'Darkhan':'Дархан'}</option><option>${en?'Erdenet':'Эрдэнэт'}</option><option>${en?'Other':'Бусад'}</option></select></div>
+      <div class="consent">
+        <input type="checkbox" id="cons">
+        <label for="cons">${en?'I agree that my profile data may be shown to casting teams and productions, per the ':'Миний профайлын мэдээллийг кастинг хийгч, продакшнд харуулахыг зөвшөөрч байна — '}<a href="#">${en?'Privacy Policy':'Нууцлалын бодлого'}</a>${en?'.':'-ын дагуу.'}</label>
+      </div>
+      <button class="btn btn-primary" onclick="demoReg()">${en?'Create profile':'Профайл үүсгэх'} →</button>
+      <div class="auth-foot">${en?'Already a member?':'Бүртгэлтэй юу?'} <a href="#" style="color:var(--cyan)" onclick="switchAuth('login');return false">${en?'Log in':'Нэвтрэх'}</a></div>`;
+  }
+}
+function demoAuth(){alert(T()==='en'?'Demo: this is a prototype. Real login needs a backend server.':'Demo: энэ бол загвар. Бодит нэвтрэлт backend сервер шаардана.');}
+function demoReg(){
+  const c=document.getElementById('cons');
+  if(!c.checked){alert(T()==='en'?'Please give consent to continue (required by law).':'Үргэлжлүүлэхийн тулд зөвшөөрөл өгнө үү (хуулийн шаардлага).');return;}
+  alert(T()==='en'?'Demo: profile would be created. Real version needs a backend.':'Demo: профайл үүснэ. Бодит хувилбар backend шаардана.');
+}
+
+/* esc to close */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeAuth();}});
+
+/* init */
+buildBoard();buildFilters();render();renderAuth();
+</script>
+</body>
+</html>
